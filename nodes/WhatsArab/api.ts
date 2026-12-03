@@ -7,6 +7,13 @@
 /** Used whenever the credential's Base URL is left empty. */
 export const DEFAULT_BASE_URL = 'https://whatsarab.com';
 
+/** This package's version — kept equal to package.json by a test. */
+export const NODE_VERSION = '0.2.3';
+/** Sent on every authenticated request (the credential adds it), so the
+ *  platform can count which client a workspace uses — no request content is
+ *  recorded. Format: whatsarab-<client>/<version>. */
+export const USER_AGENT = `whatsarab-n8n/${NODE_VERSION}`;
+
 export const NUMBERS_PATH = '/api/numbers';
 export const TEMPLATES_PATH = '/api/templates';
 export const MESSAGES_PATH = '/api/messages';

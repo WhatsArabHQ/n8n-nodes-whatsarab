@@ -171,3 +171,13 @@ describe('load-options helpers', () => {
 		assert.equal(evaluate({ baseUrl: '' }), DEFAULT_BASE_URL);
 	});
 });
+
+describe('client identification (WA-208)', () => {
+	const { NODE_VERSION, USER_AGENT } = require('../dist/nodes/WhatsArab/api');
+	const { WhatsArabApi } = require('../dist/credentials/WhatsArabApi.credentials');
+	it('every authenticated request names this node and its version, and the version is the package version', () => {
+		assert.equal(NODE_VERSION, require('../package.json').version);
+		assert.equal(USER_AGENT, `whatsarab-n8n/${NODE_VERSION}`);
+		assert.equal(new WhatsArabApi().authenticate.properties.headers['User-Agent'], USER_AGENT);
+	});
+});

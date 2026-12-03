@@ -6,7 +6,7 @@ import type {
 	INodeProperties,
 } from 'n8n-workflow';
 
-import { BASE_URL_EXPRESSION, DEFAULT_BASE_URL, NUMBERS_PATH } from '../nodes/WhatsArab/api';
+import { BASE_URL_EXPRESSION, DEFAULT_BASE_URL, NUMBERS_PATH, USER_AGENT } from '../nodes/WhatsArab/api';
 
 export class WhatsArabApi implements ICredentialType {
 	name = 'whatsArabApi';
@@ -42,6 +42,7 @@ export class WhatsArabApi implements ICredentialType {
 		properties: {
 			headers: {
 				'X-API-Key': '={{$credentials.apiKey}}',
+				'User-Agent': USER_AGENT,
 			},
 		},
 	};
