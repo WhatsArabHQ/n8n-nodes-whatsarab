@@ -8,7 +8,7 @@
 export const DEFAULT_BASE_URL = 'https://whatsarab.com';
 
 /** This package's version — kept equal to package.json by a test. */
-export const NODE_VERSION = '0.2.3';
+export const NODE_VERSION = '0.3.0';
 /** Sent on every authenticated request (the credential adds it), so the
  *  platform can count which client a workspace uses — no request content is
  *  recorded. Format: whatsarab-<client>/<version>. */
